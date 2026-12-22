@@ -1,0 +1,29 @@
+[Unit]
+Description=HomeZone Daily Planner (Next.js, 127.0.0.1:3090, served at /planner)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hzplanner
+Group=hzplanner
+EnvironmentFile=/etc/uplink/homezone-planner.env
+Environment=NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+WorkingDirectory=/opt/homezone-planner/current
+ExecStart=/usr/bin/node /opt/homezone-planner/current/server.js
+Restart=on-failure
+RestartSec=5
+MemoryMax=512M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+ReadWritePaths=/opt/homezone-planner/cache
+
+[Install]
+WantedBy=multi-user.target

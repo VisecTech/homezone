@@ -1,0 +1,311 @@
+{
+ "region": "NSW",
+ "sources": {
+  "public": "https://www.nsw.gov.au/about-nsw/public-holidays",
+  "school": "https://education.nsw.gov.au/schooling/calendars"
+ },
+ "built": "2026-12-22",
+ "holidays": [
+  {
+   "kind": "public",
+   "division": null,
+   "name": "New Year's Day",
+   "startsOn": "2026-01-01",
+   "endsOn": "2026-01-01"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Australia Day",
+   "startsOn": "2026-01-26",
+   "endsOn": "2026-01-26"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Good Friday",
+   "startsOn": "2026-04-03",
+   "endsOn": "2026-04-03"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Easter Saturday",
+   "startsOn": "2026-04-04",
+   "endsOn": "2026-04-04"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Easter Sunday",
+   "startsOn": "2026-04-05",
+   "endsOn": "2026-04-05"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Easter Monday",
+   "startsOn": "2026-04-06",
+   "endsOn": "2026-04-06"
+  },
+  {
+   "kind": "school",
+   "division": "E",
+   "name": "School holidays",
+   "startsOn": "2026-04-07",
+   "endsOn": "2026-04-21",
+   "checkedAgainstCalendar": false
+  },
+  {
+   "kind": "school",
+   "division": "W",
+   "name": "School holidays",
+   "startsOn": "2026-04-07",
+   "endsOn": "2026-04-21",
+   "checkedAgainstCalendar": false
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Anzac Day",
+   "startsOn": "2026-04-25",
+   "endsOn": "2026-04-25"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Additional Day",
+   "startsOn": "2026-04-27",
+   "endsOn": "2026-04-27"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "King's Birthday",
+   "startsOn": "2026-06-08",
+   "endsOn": "2026-06-08"
+  },
+  {
+   "kind": "school",
+   "division": "E",
+   "name": "School holidays",
+   "startsOn": "2026-07-06",
+   "endsOn": "2026-07-20",
+   "checkedAgainstCalendar": false
+  },
+  {
+   "kind": "school",
+   "division": "W",
+   "name": "School holidays",
+   "startsOn": "2026-07-06",
+   "endsOn": "2026-07-20",
+   "checkedAgainstCalendar": false
+  },
+  {
+   "kind": "school",
+   "division": "E",
+   "name": "School holidays",
+   "startsOn": "2026-09-28",
+   "endsOn": "2026-10-12",
+   "checkedAgainstCalendar": false
+  },
+  {
+   "kind": "school",
+   "division": "W",
+   "name": "School holidays",
+   "startsOn": "2026-09-28",
+   "endsOn": "2026-10-12",
+   "checkedAgainstCalendar": false
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Labour Day",
+   "startsOn": "2026-10-05",
+   "endsOn": "2026-10-05"
+  },
+  {
+   "kind": "school",
+   "division": "E",
+   "name": "School holidays",
+   "startsOn": "2026-12-18",
+   "endsOn": "2027-02-02",
+   "checkedAgainstCalendar": true
+  },
+  {
+   "kind": "school",
+   "division": "W",
+   "name": "School holidays",
+   "startsOn": "2026-12-18",
+   "endsOn": "2027-02-09",
+   "checkedAgainstCalendar": true
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Christmas Day",
+   "startsOn": "2026-12-25",
+   "endsOn": "2026-12-25"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Boxing Day",
+   "startsOn": "2026-12-26",
+   "endsOn": "2026-12-26"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Additional Day",
+   "startsOn": "2026-12-28",
+   "endsOn": "2026-12-28"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "New Year's Day",
+   "startsOn": "2027-01-01",
+   "endsOn": "2027-01-01"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Australia Day",
+   "startsOn": "2027-01-26",
+   "endsOn": "2027-01-26"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Good Friday",
+   "startsOn": "2027-03-26",
+   "endsOn": "2027-03-26"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Easter Saturday",
+   "startsOn": "2027-03-27",
+   "endsOn": "2027-03-27"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Easter Sunday",
+   "startsOn": "2027-03-28",
+   "endsOn": "2027-03-28"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Easter Monday",
+   "startsOn": "2027-03-29",
+   "endsOn": "2027-03-29"
+  },
+  {
+   "kind": "school",
+   "division": "E",
+   "name": "School holidays",
+   "startsOn": "2027-04-12",
+   "endsOn": "2027-04-28",
+   "checkedAgainstCalendar": true
+  },
+  {
+   "kind": "school",
+   "division": "W",
+   "name": "School holidays",
+   "startsOn": "2027-04-12",
+   "endsOn": "2027-04-28",
+   "checkedAgainstCalendar": true
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Anzac Day",
+   "startsOn": "2027-04-25",
+   "endsOn": "2027-04-25"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Additional Day",
+   "startsOn": "2027-04-26",
+   "endsOn": "2027-04-26"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "King's Birthday",
+   "startsOn": "2027-06-14",
+   "endsOn": "2027-06-14"
+  },
+  {
+   "kind": "school",
+   "division": "E",
+   "name": "School holidays",
+   "startsOn": "2027-07-05",
+   "endsOn": "2027-07-19",
+   "checkedAgainstCalendar": true
+  },
+  {
+   "kind": "school",
+   "division": "W",
+   "name": "School holidays",
+   "startsOn": "2027-07-05",
+   "endsOn": "2027-07-19",
+   "checkedAgainstCalendar": true
+  },
+  {
+   "kind": "school",
+   "division": "E",
+   "name": "School holidays",
+   "startsOn": "2027-09-27",
+   "endsOn": "2027-10-10",
+   "checkedAgainstCalendar": true
+  },
+  {
+   "kind": "school",
+   "division": "W",
+   "name": "School holidays",
+   "startsOn": "2027-09-27",
+   "endsOn": "2027-10-10",
+   "checkedAgainstCalendar": true
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Labour Day",
+   "startsOn": "2027-10-04",
+   "endsOn": "2027-10-04"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Christmas Day",
+   "startsOn": "2027-12-25",
+   "endsOn": "2027-12-25"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Boxing Day",
+   "startsOn": "2027-12-26",
+   "endsOn": "2027-12-26"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Additional Day",
+   "startsOn": "2027-12-27",
+   "endsOn": "2027-12-27"
+  },
+  {
+   "kind": "public",
+   "division": null,
+   "name": "Additional Day",
+   "startsOn": "2027-12-28",
+   "endsOn": "2027-12-28"
+  }
+ ]
+}

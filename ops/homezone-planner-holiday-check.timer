@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily 07:20 HomeZone Daily Planner holiday check
+
+[Timer]
+OnCalendar=*-*-* 07:20:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

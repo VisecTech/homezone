@@ -1,0 +1,7 @@
+[Unit]
+Description=HomeZone Daily Planner: holiday data loaded and matching the official NSW list
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/homezone-planner-holiday-check.py
