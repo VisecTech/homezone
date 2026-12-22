@@ -34,4 +34,25 @@ for (const [tag, vp] of [['desktop', { width: 1280, height: 900 }], ['phone', { 
   check(`${tag}: no page errors`, errs.length === 0, errs.join(' | '))
   await ctx.close()
 }
+// Branding: the sign-in page (signed out) and the app bar (signed in) say HomeZone and show the house.
+const MEALIE_LOGO = 'M8.1,13.34L3.91'
+for (const [tag, signedIn, path] of [['sign-in page', false, '/login'], ['signed-in app bar', true, '/g/home']]) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+  if (signedIn) await ctx.addCookies([{ name: 'mealie.access_token', value: process.env.HZ_TOKEN, url: BASE }])
+  if (inject) await ctx.addInitScript({ content: `document.addEventListener('DOMContentLoaded',()=>{${inject}})` })
+  const page = await ctx.newPage()
+  await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' })
+  await page.waitForTimeout(500)
+  const r = await page.evaluate((logo) => ({
+    titles: [...document.querySelectorAll('.v-toolbar-title__placeholder, .v-toolbar-title')].map((t) => t.textContent.trim()),
+    mealieLogo: [...document.querySelectorAll('svg path')].filter((p) => (p.getAttribute('d') || '').startsWith(logo)).length,
+    house: [...document.querySelectorAll('svg path')].filter((p) => p.getAttribute('d') === 'M10,20V14H14V20H19V12H22L12,2L2,12H5V20H10Z').length,
+  }), MEALIE_LOGO)
+  check(`${tag}: no title says "Mealie"`, !r.titles.some((t) => /mealie/i.test(t)), r.titles.join(' | '))
+  check(`${tag}: a title says "HomeZone"`, r.titles.some((t) => t.includes('HomeZone')), r.titles.join(' | '))
+  check(`${tag}: no knife-and-fork logo left`, r.mealieLogo === 0, `${r.mealieLogo} found`)
+  if (!signedIn) check(`${tag}: house logo shown`, r.house >= 1)
+  if (!signedIn) await page.screenshot({ path: process.env.SHOT || '/dev/null' }).catch(() => {})
+  await ctx.close()
+}
 await browser.close(); process.exit(fails ? 1 : 0)
