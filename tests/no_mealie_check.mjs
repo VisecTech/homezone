@@ -7,9 +7,14 @@ import { readFileSync } from 'node:fs'
 const BASE = process.argv[2] || 'https://homezone.uplink.net.au', exe = `${process.env.HOME}/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell`
 const inject = process.env.MENU_JS ? readFileSync(process.env.MENU_JS, 'utf8') : null
 const b = await chromium.launch({ executablePath: exe })
-const found = new Map()
+const found = new Map(), errors = []
+let signedInPages = 0, ctxSignedIn = null
 async function scan(ctx, path) {
-  const p = await ctx.newPage(); await p.goto(BASE + path, { waitUntil: 'networkidle' }).catch(() => {}); await p.waitForTimeout(600)
+  const p = await ctx.newPage()
+  const res = await p.goto(BASE + path, { waitUntil: 'networkidle' }).catch((e) => { errors.push(`${path}: ${e.message.split('\n')[0]}`); return null })
+  if (res && res.status() >= 500) errors.push(`${path}: HTTP ${res.status()}`)
+  await p.waitForTimeout(600)
+  if (ctx === ctxSignedIn && !/\/login/.test(new URL(p.url()).pathname)) signedInPages++
   const r = await p.evaluate(() => {
     const out = []
     if (/mealie/i.test(document.title)) out.push('TAB TITLE: ' + document.title)
@@ -25,7 +30,7 @@ async function scan(ctx, path) {
 }
 const anon = await b.newContext(); if (inject) await anon.addInitScript({ content: `document.addEventListener('DOMContentLoaded',()=>{${inject}})` })
 for (const path of ['/login', '/forgot-password', '/register', '/reset-password']) await scan(anon, path)
-const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); if (inject) await ctx.addInitScript({ content: `document.addEventListener('DOMContentLoaded',()=>{${inject}})` })
+const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); ctxSignedIn = ctx; if (inject) await ctx.addInitScript({ content: `document.addEventListener('DOMContentLoaded',()=>{${inject}})` })
 await ctx.addCookies([{ name: 'mealie.access_token', value: process.env.HZ_TOKEN, url: BASE }])
 const seen = new Set(), queue = ['/g/home', '/user/profile', '/admin/site-settings', '/household/mealplan/planner/view', '/shopping-lists', '/no-such-page']
 while (queue.length && seen.size < 70) {
@@ -35,6 +40,12 @@ while (queue.length && seen.size < 70) {
 for (const [k, v] of found) console.log(k, '   on', [...v].slice(0, 4).join(' '), v.size > 4 ? `(+${v.size - 4})` : '')
 const ALLOWED = /^TEXT: (sqlite:\/\/\/\/app\/data\/mealie\.db|mealie\.zip|mealie_alpha)$/
 const bad = [...found.keys()].filter((k) => !ALLOWED.test(k))
-console.log('pages scanned:', seen.size + 4)
-console.log(bad.length ? `FAIL ${bad.length} visible Mealie reference(s)` : 'PASS no visible Mealie references (technical file names allowed)')
-await b.close(); process.exit(bad.length ? 1 : 0)
+// A scan that never got in proves nothing: require the signed-in pages to really be signed in.
+const MIN = 25
+console.log('pages scanned:', seen.size + 4, '- signed in on', signedInPages)
+for (const e of errors) console.log('ERROR', e)
+let fail = 0
+if (bad.length) { fail++; console.log(`FAIL ${bad.length} visible Mealie reference(s)`) } else console.log('PASS no visible Mealie references (technical file names allowed)')
+if (signedInPages < MIN) { fail++; console.log(`FAIL only ${signedInPages} pages were signed in (want ${MIN}+): the sign-in did not hold`) } else console.log(`PASS ${signedInPages} pages scanned signed in`)
+if (errors.length) { fail++; console.log(`FAIL ${errors.length} page(s) failed to load`) }
+await b.close(); process.exit(fail ? 1 : 0)
