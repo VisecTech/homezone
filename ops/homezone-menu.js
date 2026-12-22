@@ -1,6 +1,9 @@
 // homezone-menu.js: adds "Daily Planner" to Mealie's side menu, directly under "Meal Planner", and
-// shows HomeZone's name and house where Mealie draws its own name and knife-and-fork logo (sign-in page,
-// app bar).
+// rebrands Mealie's screens as HomeZone (Paul 22 Dec: "remove all reference to mealie"):
+//  - "Mealie" -> "HomeZone" in on-screen text, tab title, placeholders and tooltips
+//  - links to Mealie's project (GitHub, Docs, Sponsor) hidden
+//  - the knife-and-fork logo -> the house, in the sign-in logo circle and top bar only
+// Display only: nothing typed into a form, and nothing sent to the server, is changed.
 // nginx injects this into Mealie's pages (ops/nginx-planner.conf). Mealie is a Vue app that redraws its
 // menu at will, so we watch for redraws and re-add the item. If Mealie ever changes its menu so the
 // Meal Planner link is not found, this does nothing at all (it never breaks Mealie's own page);
@@ -18,14 +21,28 @@
     // in the sign-in page's logo circle and the top bar, never anywhere else.
     var paths = document.querySelectorAll('.v-card .icon-avatar svg path, header svg path, .v-app-bar svg path')
     for (var i = 0; i < paths.length; i++) if (paths[i].getAttribute('d') === MEALIE_LOGO) paths[i].setAttribute('d', HOUSE)
-    // Only Mealie's own title spots, never recipe text.
-    var titles = document.querySelectorAll('.v-toolbar-title__placeholder, .v-toolbar-title')
-    for (var j = 0; j < titles.length; j++) {
-      var w = document.createTreeWalker(titles[j], NodeFilter.SHOW_TEXT), n
-      while ((n = w.nextNode())) if (n.nodeValue.trim() === 'Mealie') n.nodeValue = n.nodeValue.replace('Mealie', 'HomeZone')
-    }
-    if (document.title === 'Mealie') document.title = 'HomeZone'
+    // On-screen text. Capitalised word only: lowercase technical names (mealie.db, mealie.zip) are real
+    // file names an admin may need, so they stay. Form fields hold values, not text nodes: untouched.
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var el = n.parentNode
+        if (!el || el.closest('script,style,textarea,[contenteditable="true"]')) return NodeFilter.FILTER_REJECT
+        return NAME.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP
+      }
+    }), n, hits = []
+    while ((n = w.nextNode())) hits.push(n)
+    for (var k = 0; k < hits.length; k++) hits[k].nodeValue = hits[k].nodeValue.replace(NAMES, 'HomeZone')
+    var attrs = document.querySelectorAll('[placeholder*="Mealie"],[title*="Mealie"],[aria-label*="Mealie"],[alt*="Mealie"]')
+    for (var a = 0; a < attrs.length; a++) ['placeholder', 'title', 'aria-label', 'alt'].forEach(function (x) {
+      var v = attrs[a].getAttribute(x); if (v && NAME.test(v)) attrs[a].setAttribute(x, v.replace(NAMES, 'HomeZone'))
+    })
+    if (NAME.test(document.title)) document.title = document.title.replace(NAMES, 'HomeZone')
   }
+  var NAME = /\bMealie\b/, NAMES = /\bMealie\b/g
+  // Links out to Mealie's project: hidden by a stylesheet, so they never flash up.
+  var css = document.createElement('style')
+  css.textContent = 'a[href*="mealie-recipes"],a[href*="docs.mealie.io"],a[href*="github.com/sponsors/hay-kot"],a[href*="discord.gg/PfByzb5EKH"]{display:none!important}'
+  ;(document.head || document.documentElement).appendChild(css)
   function add() {
     brand()
     var links = document.querySelectorAll(MEAL)
@@ -49,6 +66,6 @@
     if (queued) return
     queued = true
     requestAnimationFrame(function () { queued = false; add() })
-  }).observe(document.documentElement, { childList: true, subtree: true })
+  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true })
   add()
 })()
