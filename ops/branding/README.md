@@ -2,7 +2,7 @@
 
 Mealie's invite / password-reset / test emails carry Mealie's banner, its GitHub/Discord/Docs links and
 "Mealie" in the subject and text. These files replace them, mounted read-only over Mealie's own copies
-in `/opt/homezone/docker-compose.yml` (service `homezone`, `volumes:`):
+in `/opt/homezone/docker-compose.yml` (service `mealie`, container `homezone`, `volumes:`):
 
     - /opt/homezone/branding/email/default.html:/opt/mealie/lib/python3.14/site-packages/mealie/services/email/templates/default.html:ro
     - /opt/homezone/branding/email/messages-en-US.json:/opt/mealie/lib/python3.14/site-packages/mealie/lang/messages/en-US.json:ro
