@@ -17,7 +17,9 @@ const MEALIE = process.env.MEALIE_URL ?? 'http://127.0.0.1:9100'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export function firstNameOf(fullName: string, fallback: string): string {
-  const first = fullName.trim().split(/\s+/)[0] || fallback
+  // Names come from Mealie, not from us: drop control characters (a NUL makes Postgres refuse the row).
+  const clean = (s: string) => s.replace(/[\u0000-\u001F\u007F]/g, ' ').trim()
+  const first = clean(fullName).split(/\s+/)[0] || clean(fallback).split(/\s+/)[0] || 'Someone'
   return first.slice(0, 80) // the planner stores names in columns capped at 80
 }
 
