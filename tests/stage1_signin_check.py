@@ -1,6 +1,6 @@
 # Stage 1 checks: sign-in refusal, real login recognised, CSP nonce on every script.
 import json,urllib.request,urllib.parse,re,sys
-B='http://127.0.0.1:3091/planner'
+import os; B=os.environ.get('HZP_BASE','http://127.0.0.1:3091/planner')
 class NoRedir(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*a,**k): return None
 op=urllib.request.build_opener(NoRedir)
