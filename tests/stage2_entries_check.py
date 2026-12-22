@@ -1,6 +1,6 @@
 # Stage 2 checks: entries, creator-only edits, household isolation, origin guard, validation.
 import json,urllib.request,urllib.parse,os,sys
-B=os.environ.get('HZP_BASE','http://127.0.0.1:3091/planner'); ORIGIN='https://homezone.uplink.net.au'
+B=os.environ.get('HZP_BASE','http://127.0.0.1:3091/planner'); ORIGIN=os.environ.get('HZP_ORIGIN','https://homezone.uplink.net.au')
 M='http://127.0.0.1:9100'
 def mtoken(u,p): return json.load(urllib.request.urlopen(urllib.request.Request(M+'/api/auth/token',urllib.parse.urlencode({'username':u,'password':p}).encode())))['access_token']
 adm=[l.split(':',1)[1].strip() for l in open('/etc/uplink/homezone-admin.txt') if l.lower().startswith('password')][0]
@@ -46,6 +46,8 @@ check('form-encoded change refused (415)', req('owner','POST','/api/entries','ki
 check('not signed in refused (401)', req(None,'GET','/api/entries'+R)[0]==401)
 for label,bad in (('end before start',dict(shift,endsOn='2027-03-09')),('title too long',dict(shift,title='x'*81)),('colour 9',dict(shift,colour=9)),('bad date',dict(shift,startsOn='2027-02-30')),('one time only',dict(shift,endTime=None))):
     check(f'rejects {label} (400)', req('owner','POST','/api/entries',bad)[0]==400)
+for label,bad in (('NUL in title',dict(shift,title='a\u0000b')),('year 0000',dict(shift,startsOn='0000-01-01',endsOn='0000-01-01')),('NUL in note',dict(shift,note='x\u0000'))):
+    check(f'rejects {label} (400, not 500)', req('owner','POST','/api/entries',bad)[0]==400)
 check('range over 100 days refused (400)', req('owner','GET','/api/entries?from=2027-01-01&to=2027-06-01')[0]==400)
 s,b=req('alex','GET','/api/entries'+R)
 check('entry unchanged after refused edits', any(e['id']==eid and e['title']=='Early shift' for e in b['entries']))

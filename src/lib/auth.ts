@@ -17,8 +17,8 @@ const MEALIE = process.env.MEALIE_URL ?? 'http://127.0.0.1:9100'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export function firstNameOf(fullName: string, fallback: string): string {
-  const first = fullName.trim().split(/\s+/)[0]
-  return first || fallback
+  const first = fullName.trim().split(/\s+/)[0] || fallback
+  return first.slice(0, 80) // the planner stores names in columns capped at 80
 }
 
 export async function viewerFromToken(token: string | undefined): Promise<Viewer | null> {

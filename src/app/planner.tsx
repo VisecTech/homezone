@@ -448,13 +448,14 @@ function EntryForm({ entry, date, me, members, onClose, onSaved }: {
   useEffect(() => { if (!touched && mine) setColour(mine.colour) }, [mine, touched])
   useEffect(() => {
     let live = true
-    send('GET', `/holidays?from=${startsOn}&to=${endsOn < startsOn ? startsOn : endsOn}`).then((h) => live && setHeads(h.holidays)).catch(() => live && setHeads([]))
+    const last = endsOn < startsOn ? startsOn : diffDays(startsOn, endsOn) > 100 ? addDays(startsOn, 100) : endsOn
+    send('GET', `/holidays?from=${startsOn}&to=${last}`).then((h) => live && setHeads(h.holidays)).catch(() => live && setHeads([]))
     return () => { live = false }
   }, [startsOn, endsOn])
 
   const pickKind = (k: Kind) => {
     setKind(k)
-    if (k === 'leave') { setStartTime(''); setEndTime('') }
+    if (k === 'leave' || k === 'event') { setStartTime(''); setEndTime('') }
     if (k === 'shift' && !startTime) { setStartTime('07:00'); setEndTime('15:30') }
   }
   const showTimes = kind !== 'leave'
