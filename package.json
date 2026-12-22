@@ -1,0 +1,27 @@
+{
+  "name": "homezone-planner",
+  "version": "0.1.0",
+  "description": "HomeZone Daily Planner",
+  "scripts": {
+    "dev": "next dev -p 3091",
+    "build": "next build",
+    "start": "node .next/standalone/server.js",
+    "migrate": "node scripts/migrate.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "postgres": "4.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2"
+  },
+  "private": true,
+  "type": "module"
+}
