@@ -36,7 +36,7 @@ for (const [tag, vp] of [['desktop', { width: 1280, height: 900 }], ['phone', { 
 }
 // Branding: the sign-in page (signed out) and the app bar (signed in) say HomeZone and show the house.
 const MEALIE_LOGO = 'M8.1,13.34L3.91'
-for (const [tag, signedIn, path] of [['sign-in page', false, '/login'], ['signed-in app bar', true, '/g/home']]) {
+for (const [tag, signedIn, path] of [['sign-in page', false, '/login'], ['signed-in app bar', true, '/g/home'], ['page with recipe icons', true, '/g/home/r/create/new'], ['404 page (no logo spot: only checks recipe icons are left alone)', true, '/no-such-page']]) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } })
   if (signedIn) await ctx.addCookies([{ name: 'mealie.access_token', value: process.env.HZ_TOKEN, url: BASE }])
   if (inject) await ctx.addInitScript({ content: `document.addEventListener('DOMContentLoaded',()=>{${inject}})` })
@@ -44,14 +44,18 @@ for (const [tag, signedIn, path] of [['sign-in page', false, '/login'], ['signed
   await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' })
   await page.waitForTimeout(500)
   const r = await page.evaluate((logo) => ({
+    // knife-and-fork outside the sign-in logo and top bar = Mealie's recipe icon; must be left alone
+    recipeIcons: [...document.querySelectorAll('svg path')].filter((p) => !p.closest('.v-card .icon-avatar, header, .v-app-bar')).filter((p) => (p.getAttribute('d') || '').startsWith(logo)).length,
+    housesOutside: [...document.querySelectorAll('svg path')].filter((p) => !p.closest('.v-card .icon-avatar, header, .v-app-bar')).filter((p) => p.getAttribute('d') === 'M10,20V14H14V20H19V12H22L12,2L2,12H5V20H10Z').length,
     titles: [...document.querySelectorAll('.v-toolbar-title__placeholder, .v-toolbar-title')].map((t) => t.textContent.trim()),
     mealieLogo: [...document.querySelectorAll('svg path')].filter((p) => (p.getAttribute('d') || '').startsWith(logo)).length,
     house: [...document.querySelectorAll('svg path')].filter((p) => p.getAttribute('d') === 'M10,20V14H14V20H19V12H22L12,2L2,12H5V20H10Z').length,
   }), MEALIE_LOGO)
   check(`${tag}: no title says "Mealie"`, !r.titles.some((t) => /mealie/i.test(t)), r.titles.join(' | '))
-  check(`${tag}: a title says "HomeZone"`, r.titles.some((t) => t.includes('HomeZone')), r.titles.join(' | '))
-  check(`${tag}: no knife-and-fork logo left`, r.mealieLogo === 0, `${r.mealieLogo} found`)
-  if (!signedIn) check(`${tag}: house logo shown`, r.house >= 1)
+  if (!tag.startsWith('404')) check(`${tag}: a title says "HomeZone"`, r.titles.some((t) => t.includes('HomeZone')), r.titles.join(' | '))
+  check(`${tag}: no knife-and-fork left in the logo spots`, r.mealieLogo - r.recipeIcons === 0, `${r.mealieLogo - r.recipeIcons} found`)
+  if (!tag.startsWith('404')) check(`${tag}: house logo shown`, r.house - r.housesOutside >= 1)
+  check(`${tag}: recipe icons elsewhere NOT turned into houses`, r.housesOutside === 0, `${r.housesOutside} houses outside logo spots, ${r.recipeIcons} recipe icons kept`)
   if (!signedIn) await page.screenshot({ path: process.env.SHOT || '/dev/null' }).catch(() => {})
   await ctx.close()
 }
